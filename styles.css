@@ -199,3 +199,68 @@ h3 { font-size: clamp(1.35rem, 2.3vw, 2.25rem); letter-spacing: -.032em; line-he
 @media (forced-colors: active) {
   :is(h1, h2) em { background: none; -webkit-text-fill-color: currentColor; }
 }
+
+/* Additional product stories */
+.recap-section, .cleanup-section {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(30px, 6vw, 90px);
+  padding-block: clamp(62px, 7vw, 108px);
+  border-top: 1px solid var(--line);
+}
+.recap-copy h2, .cleanup-copy h2 { margin-top: 13px; }
+.recap-copy > p:not(.eyebrow), .cleanup-copy > p:not(.eyebrow) {
+  max-width: 43ch;
+  margin-top: 20px;
+  color: var(--secondary);
+  font-size: 1.065rem;
+}
+.recap-details { display: grid; gap: 0; max-width: 500px; margin-top: 28px; }
+.recap-details div { display: grid; gap: 3px; padding-block: 15px; border-top: 1px solid var(--line); }
+.recap-details strong { font-size: .95rem; }
+.recap-details span { color: var(--secondary); font-size: .91rem; }
+.recap-art, .cleanup-art {
+  display: grid;
+  justify-items: center;
+  align-items: start;
+  height: clamp(360px, 41vw, 520px);
+  padding-top: 35px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 25px;
+  background: radial-gradient(ellipse at 52% 80%, #382042, #17171f 74%);
+}
+.cleanup-art { background: radial-gradient(ellipse at 50% 90%, #3b2629, #17171f 75%); }
+.recap-phone, .cleanup-phone { width: min(55%, 275px); transform: rotate(5deg); }
+.cleanup-phone { transform: rotate(-5deg); }
+.cleanup-note {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 26px;
+  color: var(--cream);
+  font-size: .92rem;
+  font-weight: 600;
+}
+.cleanup-note > span:first-child { color: #ffad90; }
+.contact-card {
+  display: grid;
+  gap: 5px;
+  width: min(100%, 420px);
+  padding: 21px 26px;
+  border: 1px solid #45414a;
+  border-radius: 18px;
+  background: var(--panel);
+}
+.contact-label { color: var(--secondary); font-size: .79rem; font-weight: 650; }
+.contact-address { color: var(--cream); font-size: clamp(1.05rem, 3.8vw, 1.3rem); font-weight: 700; overflow-wrap: anywhere; user-select: text; }
+.legal-table-wrap { max-width: 100%; overflow-x: auto; }
+.legal-content table { border-collapse: collapse; min-width: 580px; }
+.legal-content th, .legal-content td { padding: 10px; border: 1px solid var(--line); text-align: left; }
+@media (max-width: 740px) {
+  .recap-section, .cleanup-section { grid-template-columns: minmax(0, 1fr); gap: 29px; }
+  .recap-art, .cleanup-art { height: clamp(330px, 74vw, 460px); }
+  .recap-phone, .cleanup-phone { width: min(53%, 245px); }
+  .cleanup-copy { grid-row: 1; }
+}
